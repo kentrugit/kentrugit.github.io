@@ -16,7 +16,7 @@
             <ul>
                 <li><a href="#projects">Проекты</a></li>
                 <li><a href="https://t.me/kentrutg" target="_blank">Мой telegram</a></li>
-                <li><a href="www.tiktok.com/@kent_1993_" target="_blank">Мой TikTok</a></li>
+                <li><a href="https://www.tiktok.com/@kent_1993_" target="_blank">Мой TikTok</a></li>
                 <li><a href="https://dalink.to/kentrudan" target="_blank">Поддержать проект</a></li>
                 <li><a href="https://max.ru/channel_kentRub" target="_blank">Мой max</a></li>
                 <li><a href="https://kentrugit.github.io/wiki/"class="back-button">wiki</a></li>
@@ -28,6 +28,17 @@
 <section class="hero">
     <h1>Kent</h1>
     <p>Разработчик программ</p>
+
+    <div class="countdown">
+        <div class="countdown-title" id="ny-title">До Нового года осталось</div>
+        <div class="countdown-grid">
+            <div class="cd-box"><span class="cd-num" id="cd-d">00</span><span class="cd-label">дней</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-label">часов</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-label">минут</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-label">секунд</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-ms">000</span><span class="cd-label">мс</span></div>
+        </div>
+    </div>
 </section>
 
 <section id="projects" class="projects">
@@ -95,6 +106,40 @@
     © 2026 Kent Corp
     Алтайский край Рубцовск
 </footer>
+
+<script>
+(function () {
+    var d = document.getElementById('cd-d'),
+        h = document.getElementById('cd-h'),
+        m = document.getElementById('cd-m'),
+        sec = document.getElementById('cd-s'),
+        ms = document.getElementById('cd-ms'),
+        title = document.getElementById('ny-title');
+
+    function pad(n, len) {
+        n = String(n);
+        while (n.length < len) n = '0' + n;
+        return n;
+    }
+
+    function tick() {
+        var now = new Date();
+        var target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
+        var diff = target - now;
+
+        title.textContent = 'До Нового ' + target.getFullYear() + ' года осталось';
+
+        d.textContent  = pad(Math.floor(diff / 86400000), 2);
+        h.textContent  = pad(Math.floor(diff / 3600000) % 24, 2);
+        m.textContent  = pad(Math.floor(diff / 60000) % 60, 2);
+        sec.textContent = pad(Math.floor(diff / 1000) % 60, 2);
+        ms.textContent = pad(diff % 1000, 3);
+
+        requestAnimationFrame(tick);
+    }
+    tick();
+})();
+</script>
 
 </body>
 </html>
